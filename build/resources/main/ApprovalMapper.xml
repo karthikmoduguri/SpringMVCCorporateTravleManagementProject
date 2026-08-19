@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.crimsonlogic.corporatetravelmanagement.mapper.ApprovalMapper">
+
+    <resultMap id="approvalResultMap"
+               type="Approval">
+
+        <id property="approvalId"
+            column="approval_id"/>
+
+        <result property="requestId"
+                column="request_id"/>
+
+        <result property="approverId"
+                column="approver_id"/>
+
+        <result property="priority"
+                column="priority"/>
+
+        <result property="remarks"
+                column="remarks"/>
+
+        <result property="requestedAt"
+                column="requested_at"/>
+
+        <result property="actionDate"
+                column="action_date"/>
+
+        <result property="status"
+                column="status"/>
+
+    </resultMap>
+
+    <insert id="addApproval">
+
+        INSERT INTO approvals
+        VALUES(
+
+        #{approvalId},
+
+        #{requestId},
+
+        #{approverId},
+
+        #{priority},
+
+        #{remarks},
+
+        #{requestedAt},
+
+        #{actionDate},
+
+        #{status}
+
+        )
+
+    </insert>
+
+    <select id="getApprovalById"
+            resultMap="approvalResultMap">
+
+        SELECT *
+
+        FROM approvals
+
+        WHERE approval_id=#{approvalId}
+
+    </select>
+
+    <select id="getAllApprovals"
+            resultMap="approvalResultMap">
+
+        SELECT *
+
+        FROM approvals
+
+        ORDER BY requested_at DESC
+
+    </select>
+
+    <update id="updateApproval">
+
+        UPDATE approvals
+
+        SET
+
+        remarks=#{remarks},
+
+        action_date=#{actionDate},
+
+        status=#{status}
+
+        WHERE approval_id=#{approvalId}
+
+    </update>
+
+</mapper>

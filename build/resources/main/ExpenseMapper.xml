@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.crimsonlogic.corporatetravelmanagement.mapper.ExpenseMapper">
+
+    <resultMap id="expenseResultMap"
+               type="Expense">
+
+        <id property="expenseId" column="expense_id"/>
+
+        <result property="requestId" column="request_id"/>
+
+        <result property="employeeId" column="employee_id"/>
+
+        <result property="category" column="category"/>
+
+        <result property="expenseDate" column="expense_date"/>
+
+        <result property="amount" column="amount"/>
+
+        <result property="description" column="description"/>
+
+        <result property="receiptNumber" column="receipt_number"/>
+
+        <result property="reimbursed" column="reimbursed"/>
+
+        <result property="status" column="status"/>
+
+    </resultMap>
+
+    <insert id="addExpense">
+
+        INSERT INTO expenses
+
+        VALUES(
+
+        #{expenseId},
+
+        #{requestId},
+
+        #{employeeId},
+
+        #{category},
+
+        #{expenseDate},
+
+        #{amount},
+
+        #{description},
+
+        #{receiptNumber},
+
+        #{reimbursed},
+
+        #{status}
+
+        )
+
+    </insert>
+
+    <select id="getExpenseById"
+            resultMap="expenseResultMap">
+
+        SELECT *
+
+        FROM expenses
+
+        WHERE expense_id=#{expenseId}
+
+    </select>
+
+    <select id="getAllExpenses"
+            resultMap="expenseResultMap">
+
+        SELECT *
+
+        FROM expenses
+
+    </select>
+
+    <select id="getExpensesByEmployee"
+            resultMap="expenseResultMap">
+
+        SELECT *
+
+        FROM expenses
+
+        WHERE employee_id=#{employeeId}
+
+        ORDER BY expense_date DESC
+
+    </select>
+
+    <select id="getExpensesByEmployees"
+            resultMap="expenseResultMap">
+
+        SELECT *
+
+        FROM expenses
+
+        WHERE employee_id IN
+
+        <foreach
+                collection="list"
+                item="employeeId"
+                open="("
+                separator=","
+                close=")">
+
+            #{employeeId}
+
+        </foreach>
+
+    </select>
+
+    <update id="updateExpense">
+
+        UPDATE expenses
+
+        SET
+
+        amount=#{amount},
+
+        description=#{description},
+
+        reimbursed=#{reimbursed},
+
+        status=#{status}
+
+        WHERE expense_id=#{expenseId}
+
+    </update>
+
+    <delete id="deleteExpense">
+
+        DELETE FROM expenses
+
+        WHERE expense_id=#{expenseId}
+
+    </delete>
+
+</mapper>

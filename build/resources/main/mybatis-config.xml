@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-config.dtd">
+
+<configuration>
+
+    <!-- ========================= -->
+    <!-- Database Properties -->
+    <!-- ========================= -->
+
+    <properties resource="db.properties"/>
+
+
+    <!-- ========================= -->
+    <!-- MyBatis Settings -->
+    <!-- ========================= -->
+
+    <settings>
+
+        <setting name="mapUnderscoreToCamelCase"
+                 value="true"/>
+
+        <setting name="cacheEnabled"
+                 value="true"/>
+
+    </settings>
+
+
+    <!-- ========================= -->
+    <!-- Type Aliases -->
+    <!-- ========================= -->
+
+    <typeAliases>
+
+        <typeAlias
+                alias="LoginUser"
+                type="com.crimsonlogic.corporatetravelmanagement.model.implementations.authentication.LoginUser"/>
+
+        <typeAlias
+                alias="User"
+                type="com.crimsonlogic.corporatetravelmanagement.model.abstraction.User"/>
+
+        <typeAlias
+                alias="Employee"
+                type="com.crimsonlogic.corporatetravelmanagement.model.implementations.employee.Employee"/>
+
+        <typeAlias
+                alias="Manager"
+                type="com.crimsonlogic.corporatetravelmanagement.model.implementations.employee.Manager"/>
+
+        <typeAlias
+                alias="Admin"
+                type="com.crimsonlogic.corporatetravelmanagement.model.implementations.employee.Admin"/>
+
+        <typeAlias
+                alias="Department"
+                type="com.crimsonlogic.corporatetravelmanagement.model.implementations.employee.Department"/>
+
+        <typeAlias
+                alias="TravelRequest"
+                type="com.crimsonlogic.corporatetravelmanagement.model.implementations.travel.TravelRequest"/>
+
+        <typeAlias
+                alias="Approval"
+                type="com.crimsonlogic.corporatetravelmanagement.model.implementations.travel.Approval"/>
+
+        <typeAlias
+                alias="TravelPolicy"
+                type="com.crimsonlogic.corporatetravelmanagement.model.implementations.policy.TravelPolicy"/>
+
+        <typeAlias
+                alias="Booking"
+                type="com.crimsonlogic.corporatetravelmanagement.model.abstraction.Booking"/>
+
+        <typeAlias
+                alias="Itinerary"
+                type="com.crimsonlogic.corporatetravelmanagement.model.implementations.travel.Itinerary"/>
+
+        <typeAlias
+                alias="Expense"
+                type="com.crimsonlogic.corporatetravelmanagement.model.implementations.finance.Expense"/>
+
+        <typeAlias
+                alias="Reimbursement"
+                type="com.crimsonlogic.corporatetravelmanagement.model.implementations.finance.Reimbursement"/>
+
+        <typeAlias
+                alias="FlightBooking"
+                type="com.crimsonlogic.corporatetravelmanagement.model.implementations.booking.FlightBooking"/>
+
+        <typeAlias
+                alias="HotelBooking"
+                type="com.crimsonlogic.corporatetravelmanagement.model.implementations.booking.HotelBooking"/>
+
+        <typeAlias
+                alias="TransportBooking"
+                type="com.crimsonlogic.corporatetravelmanagement.model.implementations.booking.TransportBooking"/>
+
+    </typeAliases>
+
+</configuration>

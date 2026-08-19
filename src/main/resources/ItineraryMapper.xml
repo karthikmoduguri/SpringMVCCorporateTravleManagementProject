@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper
+        namespace="com.crimsonlogic.corporatetravelmanagement.mapper.ItineraryMapper">
+
+
+    <!-- ========================================================= -->
+    <!-- RESULT MAP -->
+    <!-- ========================================================= -->
+
+    <resultMap
+            id="itineraryResultMap"
+            type="Itinerary">
+
+        <id
+                property="itineraryId"
+                column="itinerary_id"/>
+
+        <result
+                property="requestId"
+                column="request_id"/>
+
+        <result
+                property="generatedDate"
+                column="generated_date"/>
+
+    </resultMap>
+
+
+    <!-- ========================================================= -->
+    <!-- CREATE -->
+    <!-- ========================================================= -->
+
+    <insert id="addItinerary">
+
+        INSERT INTO itineraries
+        (
+        itinerary_id,
+        request_id,
+        generated_date
+        )
+
+        VALUES
+        (
+        #{itineraryId},
+        #{requestId},
+        #{generatedDate}
+        )
+
+    </insert>
+
+
+    <!-- ========================================================= -->
+    <!-- FIND BY ITINERARY ID -->
+    <!-- ========================================================= -->
+
+    <select
+            id="getItineraryById"
+            resultMap="itineraryResultMap">
+
+        SELECT
+        itinerary_id,
+        request_id,
+        generated_date
+
+        FROM itineraries
+
+        WHERE itinerary_id = #{itineraryId}
+
+    </select>
+
+
+    <!-- ========================================================= -->
+    <!-- FIND BY TRAVEL REQUEST -->
+    <!-- ========================================================= -->
+
+    <select
+            id="getItineraryByRequestId"
+            resultMap="itineraryResultMap">
+
+        SELECT
+        itinerary_id,
+        request_id,
+        generated_date
+
+        FROM itineraries
+
+        WHERE request_id = #{requestId}
+
+    </select>
+
+
+    <!-- ========================================================= -->
+    <!-- ALL -->
+    <!-- ========================================================= -->
+
+    <select
+            id="getAllItineraries"
+            resultMap="itineraryResultMap">
+
+        SELECT
+        itinerary_id,
+        request_id,
+        generated_date
+
+        FROM itineraries
+
+        ORDER BY generated_date DESC
+
+    </select>
+
+
+    <!-- ========================================================= -->
+    <!-- UPDATE -->
+    <!-- ========================================================= -->
+
+    <update id="updateItinerary">
+
+        UPDATE itineraries
+
+        SET
+        generated_date = #{generatedDate}
+
+        WHERE itinerary_id = #{itineraryId}
+
+    </update>
+
+</mapper>

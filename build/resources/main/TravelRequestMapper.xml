@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.crimsonlogic.corporatetravelmanagement.mapper.TravelRequestMapper">
+
+    <resultMap id="travelRequestResultMap"
+               type="TravelRequest">
+
+        <id property="requestId" column="request_id"/>
+
+        <result property="employeeId" column="employee_id"/>
+
+        <result property="source" column="source"/>
+
+        <result property="destination" column="destination"/>
+
+        <result property="purpose" column="purpose"/>
+
+        <result property="requestDate" column="request_date"/>
+
+        <result property="departureDate" column="departure_date"/>
+
+        <result property="returnDate" column="return_date"/>
+
+        <result property="estimatedCost" column="estimated_cost"/>
+
+        <result property="actualCost" column="actual_cost"/>
+
+        <result property="priority" column="priority"/>
+
+        <result property="status" column="status"/>
+
+        <result property="policyViolated" column="policy_violated"/>
+
+        <result property="cancellationReason"
+                column="cancellation_reason"/>
+
+    </resultMap>
+
+    <insert id="addTravelRequest">
+
+        INSERT INTO travel_requests
+        VALUES(
+
+        #{requestId},
+
+        #{employeeId},
+
+        #{source},
+
+        #{destination},
+
+        #{purpose},
+
+        #{requestDate},
+
+        #{departureDate},
+
+        #{returnDate},
+
+        #{estimatedCost},
+
+        #{actualCost},
+
+        #{priority},
+
+        #{status},
+
+        #{policyViolated},
+
+        #{cancellationReason}
+
+        )
+
+    </insert>
+
+    <select id="getTravelRequestById"
+            resultMap="travelRequestResultMap">
+
+        SELECT *
+
+        FROM travel_requests
+
+        WHERE request_id=#{requestId}
+
+    </select>
+
+    <select id="getAllTravelRequests"
+            resultMap="travelRequestResultMap">
+
+        SELECT *
+
+        FROM travel_requests
+
+        ORDER BY request_date DESC
+
+    </select>
+
+    <select id="getTravelRequestsByEmployee"
+            resultMap="travelRequestResultMap">
+
+        SELECT *
+
+        FROM travel_requests
+
+        WHERE employee_id=#{employeeId}
+
+        ORDER BY request_date DESC
+
+    </select>
+
+    <select id="getTravelRequestsByEmployees"
+            resultMap="travelRequestResultMap">
+
+        SELECT *
+
+        FROM travel_requests
+
+        WHERE employee_id IN
+
+        <foreach
+                collection="list"
+                item="employeeId"
+                open="("
+                separator=","
+                close=")">
+
+            #{employeeId}
+
+        </foreach>
+
+        ORDER BY request_date DESC
+
+    </select>
+
+    <update id="updateTravelRequest">
+
+        UPDATE travel_requests
+
+        SET
+
+        estimated_cost=#{estimatedCost},
+
+        actual_cost=#{actualCost},
+
+        departure_date=#{departureDate},
+
+        return_date=#{returnDate},
+
+        priority=#{priority},
+
+        status=#{status},
+
+        policy_violated=#{policyViolated}
+
+        WHERE request_id=#{requestId}
+
+    </update>
+
+    <update id="cancelTravelRequest">
+
+        UPDATE travel_requests
+
+        SET
+
+        status='CANCELLED',
+
+        cancellation_reason='Cancelled'
+
+        WHERE request_id=#{requestId}
+
+    </update>
+
+</mapper>

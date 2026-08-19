@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.crimsonlogic.corporatetravelmanagement.mapper.ReimbursementMapper">
+
+    <resultMap id="reimbursementResultMap"
+               type="Reimbursement">
+
+        <id property="reimbursementId" column="reimbursement_id"/>
+
+        <result property="expenseId" column="expense_id"/>
+
+        <result property="employeeId" column="employee_id"/>
+
+        <result property="claimedAmount" column="claimed_amount"/>
+
+        <result property="approvedAmount" column="approved_amount"/>
+
+        <result property="submittedDate" column="submitted_date"/>
+
+        <result property="dueDate" column="due_date"/>
+
+        <result property="processedDate" column="processed_date"/>
+
+        <result property="paymentMode" column="payment_mode"/>
+
+        <result property="status" column="status"/>
+
+    </resultMap>
+
+    <insert id="addReimbursement">
+
+        INSERT INTO reimbursements
+
+        VALUES(
+
+        #{reimbursementId},
+
+        #{expenseId},
+
+        #{employeeId},
+
+        #{claimedAmount},
+
+        #{approvedAmount},
+
+        #{submittedDate},
+
+        #{dueDate},
+
+        #{processedDate},
+
+        #{paymentMode},
+
+        #{status}
+
+        )
+
+    </insert>
+
+    <select id="getReimbursementById"
+            resultMap="reimbursementResultMap">
+
+        SELECT *
+
+        FROM reimbursements
+
+        WHERE reimbursement_id=#{reimbursementId}
+
+    </select>
+
+    <select id="getAllReimbursements"
+            resultMap="reimbursementResultMap">
+
+        SELECT *
+
+        FROM reimbursements
+
+    </select>
+
+    <select id="getReimbursementsByEmployee"
+            resultMap="reimbursementResultMap">
+
+        SELECT *
+
+        FROM reimbursements
+
+        WHERE employee_id=#{employeeId}
+
+        ORDER BY submitted_date DESC
+
+    </select>
+
+
+    <select id="getReimbursementsByEmployees"
+            resultMap="reimbursementResultMap">
+
+        SELECT *
+
+        FROM reimbursements
+
+        WHERE employee_id IN
+
+        <foreach
+                collection="list"
+                item="employeeId"
+                open="("
+                separator=","
+                close=")">
+
+            #{employeeId}
+
+        </foreach>
+
+    </select>
+
+    <update id="updateReimbursement">
+
+        UPDATE reimbursements
+
+        SET
+
+        approved_amount=#{approvedAmount},
+
+        processed_date=#{processedDate},
+
+        payment_mode=#{paymentMode},
+
+        status=#{status}
+
+        WHERE reimbursement_id=#{reimbursementId}
+
+    </update>
+
+</mapper>

@@ -1,0 +1,505 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.crimsonlogic.corporatetravelmanagement.mapper.BookingMapper">
+
+
+    <!-- ========================================================= -->
+    <!-- BASE BOOKING RESULT MAP -->
+    <!-- ========================================================= -->
+
+    <resultMap id="bookingResultMap"
+               type="Booking">
+
+        <id property="bookingId"
+            column="booking_id"/>
+
+        <result property="requestId"
+                column="request_id"/>
+
+        <result property="vendorId"
+                column="vendor_id"/>
+
+        <result property="bookingDate"
+                column="booking_date"/>
+
+        <result property="bookingCost"
+                column="booking_cost"/>
+
+        <result property="bookingType"
+                column="booking_type"/>
+
+        <result property="bookingStatus"
+                column="booking_status"/>
+
+
+        <discriminator
+                javaType="com.crimsonlogic.corporatetravelmanagement.enums.BookingType"
+                column="booking_type">
+
+            <case value="FLIGHT"
+                  resultMap="flightBookingResultMap"/>
+
+            <case value="HOTEL"
+                  resultMap="hotelBookingResultMap"/>
+
+            <case value="TRANSPORT"
+                  resultMap="transportBookingResultMap"/>
+
+        </discriminator>
+
+    </resultMap>
+
+
+    <!-- ========================================================= -->
+    <!-- FLIGHT BOOKING RESULT MAP -->
+    <!-- ========================================================= -->
+
+    <resultMap id="flightBookingResultMap"
+               type="com.crimsonlogic.corporatetravelmanagement.model.implementations.booking.FlightBooking">
+
+        <id property="bookingId"
+            column="booking_id"/>
+
+        <result property="requestId"
+                column="request_id"/>
+
+        <result property="vendorId"
+                column="vendor_id"/>
+
+        <result property="bookingDate"
+                column="booking_date"/>
+
+        <result property="bookingCost"
+                column="booking_cost"/>
+
+        <result property="bookingType"
+                column="booking_type"/>
+
+        <result property="bookingStatus"
+                column="booking_status"/>
+
+
+        <result property="airline"
+                column="airline"/>
+
+        <result property="flightNumber"
+                column="flight_number"/>
+
+        <result property="source"
+                column="source"/>
+
+        <result property="destination"
+                column="destination"/>
+
+        <result property="departureTime"
+                column="departure_time"/>
+
+        <result property="arrivalTime"
+                column="arrival_time"/>
+
+        <result property="travelClass"
+                column="travel_class"/>
+
+        <result property="seatNumber"
+                column="seat_number"/>
+
+    </resultMap>
+
+
+    <!-- ========================================================= -->
+    <!-- HOTEL BOOKING RESULT MAP -->
+    <!-- ========================================================= -->
+
+    <resultMap id="hotelBookingResultMap"
+               type="com.crimsonlogic.corporatetravelmanagement.model.implementations.booking.HotelBooking">
+
+        <id property="bookingId"
+            column="booking_id"/>
+
+        <result property="requestId"
+                column="request_id"/>
+
+        <result property="vendorId"
+                column="vendor_id"/>
+
+        <result property="bookingDate"
+                column="booking_date"/>
+
+        <result property="bookingCost"
+                column="booking_cost"/>
+
+        <result property="bookingType"
+                column="booking_type"/>
+
+        <result property="bookingStatus"
+                column="booking_status"/>
+
+
+        <result property="hotelName"
+                column="hotel_name"/>
+
+        <result property="location"
+                column="location"/>
+
+        <result property="checkInDate"
+                column="check_in_date"/>
+
+        <result property="checkOutDate"
+                column="check_out_date"/>
+
+        <result property="roomType"
+                column="room_type"/>
+
+        <result property="numberOfRooms"
+                column="number_of_rooms"/>
+
+        <result property="costPerNight"
+                column="cost_per_night"/>
+
+    </resultMap>
+
+
+    <!-- ========================================================= -->
+    <!-- TRANSPORT BOOKING RESULT MAP -->
+    <!-- ========================================================= -->
+
+    <resultMap id="transportBookingResultMap"
+               type="com.crimsonlogic.corporatetravelmanagement.model.implementations.booking.TransportBooking">
+
+        <id property="bookingId"
+            column="booking_id"/>
+
+        <result property="requestId"
+                column="request_id"/>
+
+        <result property="vendorId"
+                column="vendor_id"/>
+
+        <result property="bookingDate"
+                column="booking_date"/>
+
+        <result property="bookingCost"
+                column="booking_cost"/>
+
+        <result property="bookingType"
+                column="booking_type"/>
+
+        <result property="bookingStatus"
+                column="booking_status"/>
+
+
+        <result property="transportType"
+                column="transport_type"/>
+
+        <result property="providerName"
+                column="provider_name"/>
+
+        <result property="pickupLocation"
+                column="pickup_location"/>
+
+        <result property="dropLocation"
+                column="drop_location"/>
+
+        <result property="pickupTime"
+                column="pickup_time"/>
+
+        <result property="vehicleNumber"
+                column="vehicle_number"/>
+
+        <result property="distance"
+                column="distance"/>
+
+        <result property="costPerKm"
+                column="cost_per_km"/>
+
+    </resultMap>
+
+
+    <!-- ========================================================= -->
+    <!-- CREATE FLIGHT BOOKING -->
+    <!-- ========================================================= -->
+
+    <insert id="addFlightBooking">
+
+        INSERT INTO bookings (
+
+        booking_id,
+        request_id,
+        booking_type,
+        vendor_id,
+        booking_date,
+        booking_cost,
+        booking_status,
+
+        airline,
+        flight_number,
+        source,
+        destination,
+        departure_time,
+        arrival_time,
+        travel_class,
+        seat_number
+
+        )
+
+        VALUES (
+
+        #{bookingId},
+        #{requestId},
+        #{bookingType},
+        #{vendorId},
+        #{bookingDate},
+        #{bookingCost},
+        #{bookingStatus},
+
+        #{airline},
+        #{flightNumber},
+        #{source},
+        #{destination},
+        #{departureTime},
+        #{arrivalTime},
+        #{travelClass},
+        #{seatNumber}
+
+        )
+
+    </insert>
+
+
+    <!-- ========================================================= -->
+    <!-- CREATE HOTEL BOOKING -->
+    <!-- ========================================================= -->
+
+    <insert id="addHotelBooking">
+
+        INSERT INTO bookings (
+
+        booking_id,
+        request_id,
+        booking_type,
+        vendor_id,
+        booking_date,
+        booking_cost,
+        booking_status,
+
+        hotel_name,
+        location,
+        check_in_date,
+        check_out_date,
+        room_type,
+        number_of_rooms,
+        cost_per_night
+
+        )
+
+        VALUES (
+
+        #{bookingId},
+        #{requestId},
+        #{bookingType},
+        #{vendorId},
+        #{bookingDate},
+        #{bookingCost},
+        #{bookingStatus},
+
+        #{hotelName},
+        #{location},
+        #{checkInDate},
+        #{checkOutDate},
+        #{roomType},
+        #{numberOfRooms},
+        #{costPerNight}
+
+        )
+
+    </insert>
+
+
+    <!-- ========================================================= -->
+    <!-- CREATE TRANSPORT BOOKING -->
+    <!-- ========================================================= -->
+
+    <insert id="addTransportBooking">
+
+        INSERT INTO bookings (
+
+        booking_id,
+        request_id,
+        booking_type,
+        vendor_id,
+        booking_date,
+        booking_cost,
+        booking_status,
+
+        transport_type,
+        provider_name,
+        pickup_location,
+        drop_location,
+        pickup_time,
+        vehicle_number,
+        distance,
+        cost_per_km
+
+        )
+
+        VALUES (
+
+        #{bookingId},
+        #{requestId},
+        #{bookingType},
+        #{vendorId},
+        #{bookingDate},
+        #{bookingCost},
+        #{bookingStatus},
+
+        #{transportType},
+        #{providerName},
+        #{pickupLocation},
+        #{dropLocation},
+        #{pickupTime},
+        #{vehicleNumber},
+        #{distance},
+        #{costPerKm}
+
+        )
+
+    </insert>
+
+
+    <!-- ========================================================= -->
+    <!-- GET BOOKING BY ID -->
+    <!-- ========================================================= -->
+
+    <select id="getBookingById"
+            resultMap="bookingResultMap">
+
+        SELECT *
+
+        FROM bookings
+
+        WHERE booking_id = #{bookingId}
+
+    </select>
+
+
+    <!-- ========================================================= -->
+    <!-- GET ALL BOOKINGS -->
+    <!-- ========================================================= -->
+
+    <select id="getAllBookings"
+            resultMap="bookingResultMap">
+
+        SELECT *
+
+        FROM bookings
+
+    </select>
+
+
+    <!-- ========================================================= -->
+    <!-- GET BOOKINGS BY TRAVEL REQUEST -->
+    <!-- ========================================================= -->
+
+    <select id="getBookingsByRequestId"
+            resultMap="bookingResultMap">
+
+        SELECT *
+
+        FROM bookings
+
+        WHERE request_id = #{requestId}
+
+    </select>
+
+
+    <!-- ========================================================= -->
+    <!-- GET BOOKINGS BY EMPLOYEE -->
+    <!-- ========================================================= -->
+
+    <select id="getBookingsByEmployee"
+            resultMap="bookingResultMap">
+
+        SELECT b.*
+
+        FROM bookings b
+
+        INNER JOIN travel_requests tr
+
+        ON b.request_id = tr.request_id
+
+        WHERE tr.employee_id = #{employeeId}
+
+        ORDER BY b.booking_date DESC
+
+    </select>
+
+
+    <!-- ========================================================= -->
+    <!-- GET BOOKINGS BY MULTIPLE EMPLOYEES -->
+    <!-- ========================================================= -->
+
+    <select id="getBookingsByEmployees"
+            resultMap="bookingResultMap">
+
+        SELECT b.*
+
+        FROM bookings b
+
+        INNER JOIN travel_requests tr
+
+        ON b.request_id = tr.request_id
+
+        WHERE tr.employee_id IN
+
+        <foreach
+                collection="list"
+                item="employeeId"
+                open="("
+                separator=","
+                close=")">
+
+            #{employeeId}
+
+        </foreach>
+
+    </select>
+
+
+    <!-- ========================================================= -->
+    <!-- UPDATE BOOKING -->
+    <!-- ========================================================= -->
+
+    <update id="updateBooking">
+
+        UPDATE bookings
+
+        SET
+
+        booking_cost = #{bookingCost},
+
+        booking_status = #{bookingStatus}
+
+        WHERE booking_id = #{bookingId}
+
+    </update>
+
+
+    <!-- ========================================================= -->
+    <!-- CANCEL BOOKING -->
+    <!-- ========================================================= -->
+
+    <update id="cancelBooking">
+
+        UPDATE bookings
+
+        SET booking_status = 'CANCELLED'
+
+        WHERE booking_id = #{bookingId}
+
+    </update>
+
+</mapper>

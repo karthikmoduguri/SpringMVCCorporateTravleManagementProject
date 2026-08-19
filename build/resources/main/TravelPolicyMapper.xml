@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.crimsonlogic.corporatetravelmanagement.mapper.TravelPolicyMapper">
+
+    <resultMap id="policyResultMap"
+               type="TravelPolicy">
+
+        <id property="policyId"
+            column="policy_id"/>
+
+        <result property="departmentId"
+                column="department_id"/>
+
+        <result property="maxTripBudget"
+                column="max_trip_budget"/>
+
+        <result property="active"
+                column="active"/>
+
+    </resultMap>
+
+    <insert id="addPolicy">
+
+        INSERT INTO travel_policies
+
+        VALUES(
+
+        #{policyId},
+
+        #{departmentId},
+
+        #{maxTripBudget},
+
+        #{active}
+
+        )
+
+    </insert>
+
+    <select id="getPolicyByDepartment"
+            resultMap="policyResultMap">
+
+        SELECT *
+
+        FROM travel_policies
+
+        WHERE department_id=#{departmentId}
+
+    </select>
+
+    <select id="getAllPolicies"
+            resultMap="policyResultMap">
+
+        SELECT *
+
+        FROM travel_policies
+
+    </select>
+
+    <update id="updatePolicy">
+
+        UPDATE travel_policies
+
+        SET
+
+        max_trip_budget=#{maxTripBudget},
+
+        active=#{active}
+
+        WHERE policy_id=#{policyId}
+
+    </update>
+
+</mapper>

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.crimsonlogic.corporatetravelmanagement.mapper.DepartmentMapper">
+
+    <!-- ========================= -->
+    <!-- Result Map -->
+    <!-- ========================= -->
+
+    <resultMap id="departmentResultMap"
+               type="Department">
+
+        <id property="departmentId"
+            column="department_id"/>
+
+        <result property="departmentName"
+                column="department_name"/>
+
+        <result property="location"
+                column="location"/>
+
+        <result property="travelBudget"
+                column="travel_budget"/>
+
+        <result property="active"
+                column="active"/>
+
+    </resultMap>
+
+    <!-- ========================= -->
+    <!-- Add Department -->
+    <!-- ========================= -->
+
+    <insert id="addDepartment">
+
+        INSERT INTO departments(
+
+        department_id,
+        department_name,
+        location,
+        travel_budget,
+        active
+
+        )
+
+        VALUES(
+
+        #{departmentId},
+        #{departmentName},
+        #{location},
+        #{travelBudget},
+        #{active}
+
+        )
+
+    </insert>
+
+    <!-- ========================= -->
+    <!-- Get Department By Id -->
+    <!-- ========================= -->
+
+    <select id="getDepartmentById"
+            resultMap="departmentResultMap">
+
+        SELECT *
+
+        FROM departments
+
+        WHERE department_id=#{departmentId}
+
+    </select>
+
+    <!-- ========================= -->
+    <!-- Get All Departments -->
+    <!-- ========================= -->
+
+    <select id="getAllDepartments"
+            resultMap="departmentResultMap">
+
+        SELECT *
+
+        FROM departments
+
+        ORDER BY department_name
+
+    </select>
+
+    <!-- ========================= -->
+    <!-- Update Department -->
+    <!-- ========================= -->
+
+    <update id="updateDepartment">
+
+        UPDATE departments
+
+        SET
+
+        department_name=#{departmentName},
+
+        location=#{location},
+
+        travel_budget=#{travelBudget},
+
+        active=#{active}
+
+        WHERE department_id=#{departmentId}
+
+    </update>
+
+    <!-- ========================= -->
+    <!-- Deactivate Department -->
+    <!-- ========================= -->
+
+    <update id="deactivateDepartment">
+
+        UPDATE departments
+
+        SET active=false
+
+        WHERE department_id=#{departmentId}
+
+    </update>
+
+</mapper>
